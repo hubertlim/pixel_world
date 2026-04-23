@@ -77,6 +77,7 @@ type SavedWorld = {
 };
 
 const canvas = requiredElement<HTMLCanvasElement>("#world");
+const app = requiredElement<HTMLElement>("#app");
 const chartCanvas = requiredElement<HTMLCanvasElement>("#history-chart");
 const worldTime = requiredElement<HTMLSpanElement>("#world-time");
 const frogCount = requiredElement<HTMLSpanElement>("#frog-count");
@@ -88,6 +89,7 @@ const terrainCount = requiredElement<HTMLSpanElement>("#terrain-count");
 const gridSize = requiredElement<HTMLSpanElement>("#grid-size");
 const pauseToggle = requiredElement<HTMLButtonElement>("#pause-toggle");
 const pauseIcon = requiredElement<HTMLSpanElement>("#pause-icon");
+const crtToggle = requiredElement<HTMLButtonElement>("#crt-toggle");
 const brushSizeLabel = requiredElement<HTMLSpanElement>("#brush-size-label");
 const inspectorTitle = requiredElement<HTMLHeadingElement>("#inspector-title");
 const inspectorBody = requiredElement<HTMLDivElement>("#inspector-body");
@@ -122,6 +124,7 @@ const FOOD_MAX = 10;
 const HISTORY_LIMIT = 90;
 const LOCAL_SAVE_KEY = "pixel-world:path2:autosave";
 const BEHAVIOR_CARD_KEY = "pixel-world:path2:behavior-cards";
+const CRT_EFFECT_KEY = "pixel-world:crt-enabled";
 const MAX_FROGS = 900;
 const MAX_SNAKES = 160;
 const FROG_COLOR = "#79d86f";
@@ -169,6 +172,7 @@ let selectedOverlay: Overlay = "none";
 let selectedBehaviorSpecies: Species = "frog";
 let selectedCell: { x: number; y: number } | null = null;
 let isPaused = false;
+let isCrtEnabled = localStorage.getItem(CRT_EFFECT_KEY) === "true";
 let speedMultiplier = 1;
 let brushSize = 1;
 let rngState = 123456789;
@@ -1466,6 +1470,14 @@ function setPaused(nextPaused: boolean): void {
   pauseIcon.textContent = isPaused ? ">" : "II";
 }
 
+function setCrtEnabled(nextEnabled: boolean): void {
+  isCrtEnabled = nextEnabled;
+  app.classList.toggle("crt-disabled", !isCrtEnabled);
+  crtToggle.classList.toggle("is-selected", isCrtEnabled);
+  crtToggle.setAttribute("aria-pressed", String(isCrtEnabled));
+  localStorage.setItem(CRT_EFFECT_KEY, String(isCrtEnabled));
+}
+
 function setSpeed(nextSpeed: number): void {
   speedMultiplier = nextSpeed;
 
@@ -1755,6 +1767,10 @@ pauseToggle.addEventListener("click", () => {
   setPaused(!isPaused);
 });
 
+crtToggle.addEventListener("click", () => {
+  setCrtEnabled(!isCrtEnabled);
+});
+
 for (const button of speedButtons) {
   button.addEventListener("click", () => {
     const speed = Number(button.dataset.speed);
@@ -1851,5 +1867,6 @@ selectBehaviorSpecies(selectedBehaviorSpecies);
 setBrush(brushSize);
 setSpeed(speedMultiplier);
 setPaused(isPaused);
+setCrtEnabled(isCrtEnabled);
 resizeCanvas();
 loadFromBrowser();

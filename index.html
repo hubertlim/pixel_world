@@ -9,6 +9,8 @@
   <body>
     <main id="app">
       <canvas id="world" aria-label="Pixel world simulation"></canvas>
+      <div class="crt-overlay" aria-hidden="true"></div>
+      <div class="crt-noise" aria-hidden="true"></div>
       <div class="hud" aria-live="polite">
         <span id="world-time">Time 0s</span>
         <span id="frog-count">Frogs 0</span>
@@ -30,6 +32,9 @@
           <button class="speed-button" type="button" data-speed="2" aria-label="Speed 2x" aria-pressed="false">2x</button>
           <button class="speed-button" type="button" data-speed="4" aria-label="Speed 4x" aria-pressed="false">4x</button>
         </div>
+        <button class="crt-toggle" type="button" id="crt-toggle" aria-label="Toggle CRT effect" aria-pressed="false">
+          CRT
+        </button>
       </div>
       <aside class="inspector-panel" aria-label="Inspector">
         <h2 id="inspector-title">Inspector</h2>
