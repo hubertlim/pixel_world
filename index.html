@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f12" />
+    <title>Pixel World</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="world" aria-label="Pixel world simulation"></canvas>
+      <div class="hud" aria-live="polite">
+        <span id="world-time">Time 0s</span>
+        <span id="frog-count">Frogs 0</span>
+        <span id="snake-count">Snakes 0</span>
+        <span id="birth-count">Born 0</span>
+        <span id="death-count">Died 0</span>
+        <span id="kill-count">Kills 0</span>
+        <span id="terrain-count">Terrain 0</span>
+        <span id="grid-size">Grid 0 x 0</span>
+      </div>
+      <div class="sim-controls" aria-label="Simulation controls">
+        <button class="icon-button" type="button" id="pause-toggle" aria-label="Pause simulation" aria-pressed="false">
+          <span id="pause-icon">II</span>
+        </button>
+        <div class="speed-group" aria-label="Simulation speed">
+          <button class="speed-button is-selected" type="button" data-speed="1" aria-label="Speed 1x" aria-pressed="true">
+            1x
+          </button>
+          <button class="speed-button" type="button" data-speed="2" aria-label="Speed 2x" aria-pressed="false">2x</button>
+          <button class="speed-button" type="button" data-speed="4" aria-label="Speed 4x" aria-pressed="false">4x</button>
+        </div>
+      </div>
+      <aside class="inspector-panel" aria-label="Inspector">
+        <h2 id="inspector-title">Inspector</h2>
+        <div id="inspector-body">
+          <p>Select a cell with the inspect tool.</p>
+        </div>
+      </aside>
+      <section class="lab-panel" aria-label="Ecology lab">
+        <div class="panel-row tool-row">
+          <span class="panel-label">Brush</span>
+          <div class="segmented-control" aria-label="Brush size">
+            <button class="segment-button is-selected" type="button" data-brush="1" aria-label="Brush 1" aria-pressed="true">
+              1
+            </button>
+            <button class="segment-button" type="button" data-brush="3" aria-label="Brush 3" aria-pressed="false">3</button>
+            <button class="segment-button" type="button" data-brush="5" aria-label="Brush 5" aria-pressed="false">5</button>
+          </div>
+          <span class="panel-value" id="brush-size-label">1x1</span>
+        </div>
+        <div class="panel-stack">
+          <span class="panel-label">Overlay</span>
+          <div class="overlay-grid" aria-label="Overlay">
+            <button class="segment-button is-selected" type="button" data-overlay="none" aria-label="No overlay" aria-pressed="true">
+              Off
+            </button>
+            <button class="segment-button" type="button" data-overlay="population" aria-label="Population overlay" aria-pressed="false">
+              Pop
+            </button>
+            <button class="segment-button" type="button" data-overlay="danger" aria-label="Danger overlay" aria-pressed="false">
+              Risk
+            </button>
+            <button class="segment-button" type="button" data-overlay="food" aria-label="Food overlay" aria-pressed="false">
+              Food
+            </button>
+            <button class="segment-button" type="button" data-overlay="habitat" aria-label="Habitat overlay" aria-pressed="false">
+              Habitat
+            </button>
+            <button class="segment-button" type="button" data-overlay="territory" aria-label="Territory overlay" aria-pressed="false">
+              Home
+            </button>
+          </div>
+        </div>
+        <div class="behavior-card" aria-label="Behavior card">
+          <div class="behavior-header">
+            <span class="panel-label">Behavior</span>
+            <div class="behavior-tabs" aria-label="Behavior species">
+              <button
+                class="segment-button is-selected"
+                type="button"
+                data-behavior-species="frog"
+                aria-label="Frog behavior"
+                aria-pressed="true"
+              >
+                Frog
+              </button>
+              <button
+                class="segment-button"
+                type="button"
+                data-behavior-species="snake"
+                aria-label="Snake behavior"
+                aria-pressed="false"
+              >
+                Snake
+              </button>
+            </div>
+          </div>
+          <label class="slider-row">
+            <span>Food</span>
+            <input type="range" min="0" max="2" step="0.1" value="1" data-behavior="food" />
+            <span data-behavior-value="food">1.0</span>
+          </label>
+          <label class="slider-row">
+            <span>Safety</span>
+            <input type="range" min="0" max="2" step="0.1" value="1" data-behavior="safety" />
+            <span data-behavior-value="safety">1.0</span>
+          </label>
+          <label class="slider-row">
+            <span>Mating</span>
+            <input type="range" min="0" max="2" step="0.1" value="1" data-behavior="mating" />
+            <span data-behavior-value="mating">1.0</span>
+          </label>
+          <label class="slider-row">
+            <span>Home</span>
+            <input type="range" min="0" max="2" step="0.1" value="1" data-behavior="territory" />
+            <span data-behavior-value="territory">1.0</span>
+          </label>
+          <label class="slider-row">
+            <span>Hunt</span>
+            <input type="range" min="0" max="2" step="0.1" value="1" data-behavior="hunting" />
+            <span data-behavior-value="hunting">1.0</span>
+          </label>
+          <button class="panel-button" type="button" data-action="reset-behavior">Reset card</button>
+        </div>
+        <canvas id="history-chart" width="260" height="92" aria-label="Population history"></canvas>
+        <div class="chart-legend">
+          <span class="legend-frog">Frogs</span>
+          <span class="legend-snake">Snakes</span>
+          <span class="legend-food">Food</span>
+        </div>
+        <div class="action-grid">
+          <button class="panel-button" type="button" data-action="scenario">Scenario</button>
+          <button class="panel-button" type="button" data-action="save">Save</button>
+          <button class="panel-button" type="button" data-action="load">Load</button>
+          <button class="panel-button" type="button" data-action="export">Export</button>
+          <button class="panel-button" type="button" data-action="import">Import</button>
+          <button class="panel-button danger-button" type="button" data-action="reset">Reset</button>
+        </div>
+        <input id="import-input" type="file" accept="application/json,.json" />
+      </section>
+      <div class="hotbar" aria-label="Spawn selector">
+        <button class="hotbar-slot is-selected" type="button" data-tool="frog" aria-label="Frog" aria-pressed="true">
+          <span class="slot-key">1</span>
+          <span class="creature-chip frog-chip"></span>
+        </button>
+        <button class="hotbar-slot" type="button" data-tool="snake" aria-label="Snake" aria-pressed="false">
+          <span class="slot-key">2</span>
+          <span class="creature-chip snake-chip"></span>
+        </button>
+        <button class="hotbar-slot" type="button" data-tool="water" aria-label="Water" aria-pressed="false">
+          <span class="slot-key">3</span>
+          <span class="terrain-chip water-chip"></span>
+        </button>
+        <button class="hotbar-slot" type="button" data-tool="rock" aria-label="Rock" aria-pressed="false">
+          <span class="slot-key">4</span>
+          <span class="terrain-chip rock-chip"></span>
+        </button>
+        <button class="hotbar-slot" type="button" data-tool="land" aria-label="Land" aria-pressed="false">
+          <span class="slot-key">5</span>
+          <span class="terrain-chip land-chip"></span>
+        </button>
+        <button class="hotbar-slot" type="button" data-tool="food" aria-label="Food" aria-pressed="false">
+          <span class="slot-key">6</span>
+          <span class="terrain-chip food-chip"></span>
+        </button>
+        <button class="hotbar-slot" type="button" data-tool="inspect" aria-label="Inspect" aria-pressed="false">
+          <span class="slot-key">I</span>
+          <span class="inspect-chip"></span>
+        </button>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
