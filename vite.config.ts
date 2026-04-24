@@ -5,4 +5,8 @@ const isGithubPagesBuild = process.env.GITHUB_ACTIONS === "true" && repositoryNa
 
 export default defineConfig({
   base: isGithubPagesBuild ? `/${repositoryName}/` : "/",
+  server: {
+    allowedHosts: ["host.docker.internal"],
+    host: "0.0.0.0",
+  },
 });
