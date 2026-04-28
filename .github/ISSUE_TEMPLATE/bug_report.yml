@@ -1,0 +1,33 @@
+name: Bug report
+description: Report something broken in the simulation, UI, save system, or deployment.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+      placeholder: I clicked Scenario, switched to Risk overlay, and...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome on Windows, Safari on iPhone, Firefox on Linux...
+  - type: textarea
+    id: notes
+    attributes:
+      label: Extra notes or screenshots
+      description: Add screenshots, exported world JSON, or anything else useful.

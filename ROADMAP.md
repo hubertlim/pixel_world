@@ -1,5 +1,17 @@
 # Pixel World Roadmap
 
+## Same-Day Community Milestones
+
+These are the highest-impact improvements for making the project more fun, shareable, and attractive to new contributors.
+
+- Shareable scenario URLs with seed support.
+- Event ticker for births, deaths, hunts, starvation, mutations, and extinctions.
+- More starter scenarios: Snake Invasion, Food Collapse, Island Survival, Frog Boom.
+- Export current world as screenshot.
+- Mobile access to overlays, behavior cards, and inspector details.
+- Family tree view for selected lineages.
+- Named save slots and scenario gallery.
+
 ## Path 1: Ecology Simulator
 
 Build a professional ecology sandbox before adding higher-level agents.

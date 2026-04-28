@@ -1,0 +1,31 @@
+name: Scenario idea
+description: Propose a playable starting world or challenge.
+title: "[Scenario]: "
+labels: ["scenario", "good first issue"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Scenario name
+      placeholder: Snake Invasion
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Starting setup
+      description: Describe terrain, creatures, food, and initial balance.
+      placeholder: A small pond, 30 frogs, 4 snakes, limited food around the edges...
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What makes it fun?
+      placeholder: The player tries to keep frogs alive for 120 seconds.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Extra notes

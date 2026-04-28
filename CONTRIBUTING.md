@@ -17,6 +17,17 @@ Thanks for contributing to Pixel World.
 - splitting large simulation logic into clearer modules
 - polishing docs and examples
 
+## Fun First Issues
+
+These are good places to start because they are visible in the app and easy for other people to understand:
+
+- add a new scenario preset
+- add one new event type to a future event ticker
+- improve a tooltip, label, or small-screen control
+- add a chart series for births, deaths, kills, or starvation
+- make an overlay easier to read
+- add a short README screenshot or example world
+
 ## Pull Request Guidelines
 
 - Keep changes scoped to one main goal.

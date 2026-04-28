@@ -1,0 +1,66 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Pixel World social preview</title>
+  <desc id="desc">A pixel-art ecology sandbox preview for Pixel World.</desc>
+  <rect width="1280" height="640" fill="#0b0f12"/>
+  <rect x="28" y="28" width="1224" height="584" fill="#11181a" stroke="#c6dcbb" stroke-opacity="0.34" stroke-width="2"/>
+  <g opacity="0.28">
+    <path d="M78 102H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M78 154H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M78 206H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M78 258H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M78 310H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M78 362H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M78 414H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M78 466H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M78 518H1198" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M132 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M184 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M236 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M288 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M340 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M392 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M444 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M496 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M548 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M600 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M652 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M704 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M756 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M808 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M860 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M912 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M964 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M1016 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M1068 70V570" stroke="#c6dcbb" stroke-width="1"/>
+    <path d="M1120 70V570" stroke="#c6dcbb" stroke-width="1"/>
+  </g>
+  <rect x="104" y="122" width="364" height="216" fill="#133a58"/>
+  <rect x="156" y="174" width="260" height="112" fill="#0f1a17"/>
+  <rect x="520" y="116" width="28" height="28" fill="#79d86f"/>
+  <rect x="572" y="168" width="28" height="28" fill="#79d86f"/>
+  <rect x="676" y="220" width="28" height="28" fill="#79d86f"/>
+  <rect x="728" y="168" width="28" height="28" fill="#79d86f"/>
+  <rect x="884" y="272" width="28" height="28" fill="#79d86f"/>
+  <rect x="936" y="324" width="28" height="28" fill="#79d86f"/>
+  <rect x="1012" y="220" width="28" height="28" fill="#d94a4a"/>
+  <rect x="1064" y="220" width="28" height="28" fill="#d94a4a"/>
+  <rect x="1040" y="272" width="28" height="28" fill="#6f2428"/>
+  <rect x="468" y="360" width="28" height="28" fill="#e1c85d"/>
+  <rect x="520" y="412" width="28" height="28" fill="#e1c85d"/>
+  <rect x="572" y="360" width="28" height="28" fill="#e1c85d"/>
+  <rect x="832" y="116" width="28" height="28" fill="#707b82"/>
+  <rect x="884" y="116" width="28" height="28" fill="#707b82"/>
+  <rect x="936" y="116" width="28" height="28" fill="#707b82"/>
+  <rect x="86" y="430" width="338" height="92" fill="#080c0e" fill-opacity="0.82" stroke="#c6dcbb" stroke-opacity="0.28"/>
+  <path d="M112 492C149 452 185 484 222 456C259 428 296 478 333 438C370 398 388 420 402 404" stroke="#79d86f" stroke-width="6"/>
+  <path d="M112 500C154 508 193 502 234 512C275 522 317 500 360 516C382 524 395 516 402 510" stroke="#d94a4a" stroke-width="6"/>
+  <text x="86" y="214" fill="#e8f0e3" font-family="Inter, Arial, sans-serif" font-size="86" font-weight="800">Pixel World</text>
+  <text x="88" y="278" fill="#dce9d3" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="600">Open-source browser ecology sandbox</text>
+  <text x="88" y="332" fill="#9fb89a" font-family="Inter, Arial, sans-serif" font-size="28">Frogs, snakes, traits, memory, territory, and tiny ecosystem chaos.</text>
+  <rect x="88" y="548" width="314" height="44" fill="#e8f0e3"/>
+  <text x="112" y="578" fill="#0b0f12" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">hubertlim.github.io/pixel_world</text>
+  <rect x="936" y="440" width="238" height="74" fill="#080c0e" fill-opacity="0.78" stroke="#c6dcbb" stroke-opacity="0.28"/>
+  <text x="960" y="471" fill="#79d86f" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Frogs 184</text>
+  <text x="960" y="500" fill="#d94a4a" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Snakes 12</text>
+  <text x="960" y="529" fill="#e1c85d" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Food 721</text>
+</svg>

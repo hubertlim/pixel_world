@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest a new tool, behavior, overlay, scenario, or UI improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should Pixel World do?
+      placeholder: Add an event ticker that shows births, hunts, starvation, and extinctions.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would this be fun or useful?
+      placeholder: It would make the simulation easier to understand and easier to share.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Simulation behavior
+        - Scenario design
+        - UI and controls
+        - Mobile usability
+        - Sharing and exports
+        - Documentation
+        - Other
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes, mockups, or examples
