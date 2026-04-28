@@ -7,7 +7,7 @@ Pixel World is an open-source browser ecology sandbox where frogs and snakes mov
 
 **Play now:** [hubertlim.github.io/pixel_world](https://hubertlim.github.io/pixel_world/)
 
-![Pixel World social preview](./docs/media/social-preview.png)
+![Pixel World running in the browser](./docs/media/pixel-world-live.png)
 
 ## Why Star It
 
