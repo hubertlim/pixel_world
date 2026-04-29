@@ -124,7 +124,7 @@ Add this 10-20 minutes later:
 ```txt
 Current challenge: can frogs survive long enough before snakes wipe out the pond?
 
-I want to add shareable scenarios next, like Snake Invasion, Food Collapse, and Island Survival.
+The Scenario button now creates a shareable seeded URL, so you can send someone the exact same pond setup.
 
 Scenario ideas welcome.
 ```
@@ -204,19 +204,6 @@ https://github.com/hubertlim/pixel_world
 ## 9. GitHub Issues To Create Today
 
 Create these issues manually if they do not exist yet.
-
-### Add shareable scenario links
-
-```md
-Add support for shareable scenario URLs such as `?scenario=pond&seed=12345`.
-
-This would make Pixel World easier to share on social media because every post could link to a specific world setup.
-
-Acceptance ideas:
-- Parse `scenario` and `seed` from the URL.
-- Seed the world deterministically.
-- Keep existing behavior when no query params are present.
-```
 
 ### Add event ticker
 

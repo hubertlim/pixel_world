@@ -37,7 +37,8 @@ If you like small simulations, creative coding, open-source browser games, or ar
 2. Click **Scenario**.
 3. Switch overlays between **Risk**, **Food**, and **Home**.
 4. Inspect a creature and watch its traits, memory, home, and generation.
-5. Tune the frog or snake behavior card and see whether the ecosystem survives longer.
+5. Copy the URL to share that seeded scenario.
+6. Tune the frog or snake behavior card and see whether the ecosystem survives longer.
 
 ## Controls
 
@@ -59,7 +60,6 @@ If you like small simulations, creative coding, open-source browser games, or ar
 These are intentionally small, visible, and fun:
 
 - Add more starter scenarios: snake invasion, island survival, food collapse, frog boom.
-- Add a shareable seed in the URL, such as `?scenario=pond&seed=12345`.
 - Add an event ticker for births, deaths, hunts, mutations, and extinctions.
 - Add named save slots instead of one browser save.
 - Add a family tree view for selected lineages.

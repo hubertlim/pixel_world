@@ -122,6 +122,7 @@ const SNAKE_MAX_ENERGY = 38;
 const MEMORY_TTL_SECONDS = 18;
 const FOOD_MAX = 10;
 const HISTORY_LIMIT = 90;
+const DEFAULT_RNG_SEED = 123456789;
 const LOCAL_SAVE_KEY = "pixel-world:path2:autosave";
 const BEHAVIOR_CARD_KEY = "pixel-world:path2:behavior-cards";
 const CRT_EFFECT_KEY = "pixel-world:crt-enabled";
@@ -175,7 +176,7 @@ let isPaused = false;
 let isCrtEnabled = localStorage.getItem(CRT_EFFECT_KEY) === "true";
 let speedMultiplier = 1;
 let brushSize = 1;
-let rngState = 123456789;
+let rngState = DEFAULT_RNG_SEED;
 let creatures = new Map<string, Creature>();
 let terrain = new Map<string, Terrain>();
 let food = new Map<string, number>();
@@ -222,6 +223,37 @@ function parseKey(position: string): { x: number; y: number } {
 function random(): number {
   rngState = (1664525 * rngState + 1013904223) >>> 0;
   return rngState / 4294967296;
+}
+
+function normalizeSeed(seed: number | string | null): number {
+  if (typeof seed === "number" && Number.isFinite(seed)) {
+    return seed >>> 0 || DEFAULT_RNG_SEED;
+  }
+
+  if (!seed) {
+    return DEFAULT_RNG_SEED;
+  }
+
+  const numericSeed = Number(seed);
+
+  if (Number.isFinite(numericSeed)) {
+    return numericSeed >>> 0 || DEFAULT_RNG_SEED;
+  }
+
+  let hashedSeed = 2166136261;
+
+  for (const character of String(seed)) {
+    hashedSeed ^= character.charCodeAt(0);
+    hashedSeed = Math.imul(hashedSeed, 16777619);
+  }
+
+  return hashedSeed >>> 0 || DEFAULT_RNG_SEED;
+}
+
+function createShareSeed(): number {
+  const randomBuffer = new Uint32Array(1);
+  crypto.getRandomValues(randomBuffer);
+  return randomBuffer[0] || normalizeSeed(Date.now());
 }
 
 function cloneBehaviorCards(cards: Record<Species, BehaviorCard>): Record<Species, BehaviorCard> {
@@ -1584,10 +1616,10 @@ function exportWorld(): void {
   URL.revokeObjectURL(url);
 }
 
-function resetWorld(): void {
+function resetWorld(seed: number | string = DEFAULT_RNG_SEED): void {
   nextCreatureId = 1;
   elapsedSeconds = 0;
-  rngState = 123456789;
+  rngState = normalizeSeed(seed);
   creatures = new Map();
   terrain = new Map();
   food = new Map();
@@ -1605,8 +1637,8 @@ function resetWorld(): void {
   render();
 }
 
-function seedPondScenario(): void {
-  resetWorld();
+function seedPondScenario(seed: number | string = DEFAULT_RNG_SEED): void {
+  resetWorld(seed);
   const centerX = Math.floor(grid.columns / 2);
   const centerY = Math.floor(grid.rows / 2);
 
@@ -1635,6 +1667,32 @@ function seedPondScenario(): void {
   recordHistory();
   saveToBrowser();
   render();
+}
+
+function loadScenarioFromUrl(): boolean {
+  const params = new URLSearchParams(window.location.search);
+  const scenario = params.get("scenario");
+
+  if (scenario !== "pond") {
+    return false;
+  }
+
+  seedPondScenario(params.get("seed") ?? DEFAULT_RNG_SEED);
+  return true;
+}
+
+function updateScenarioUrl(scenario: "pond", seed: number): void {
+  const url = new URL(window.location.href);
+  url.searchParams.set("scenario", scenario);
+  url.searchParams.set("seed", String(seed));
+  window.history.replaceState(null, "", url);
+}
+
+function clearScenarioUrl(): void {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("scenario");
+  url.searchParams.delete("seed");
+  window.history.replaceState(null, "", url);
 }
 
 function mixHexColors(from: string, to: string, ratio: number): string {
@@ -1812,11 +1870,14 @@ for (const button of actionButtons) {
     }
 
     if (action === "scenario") {
-      seedPondScenario();
+      const seed = createShareSeed();
+      seedPondScenario(seed);
+      updateScenarioUrl("pond", seed);
     }
 
     if (action === "reset") {
       resetWorld();
+      clearScenarioUrl();
     }
 
     if (action === "reset-behavior") {
@@ -1869,4 +1930,7 @@ setSpeed(speedMultiplier);
 setPaused(isPaused);
 setCrtEnabled(isCrtEnabled);
 resizeCanvas();
-loadFromBrowser();
+
+if (!loadScenarioFromUrl()) {
+  loadFromBrowser();
+}
